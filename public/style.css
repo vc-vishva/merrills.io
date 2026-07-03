@@ -1,0 +1,278 @@
+/* Nine Men's Morris — a warm "parlor" board-game aesthetic.
+   Espresso & ink ground, brass accents, ivory type. Serif display headings
+   over a clean sans body, so it reads like a printed game manual, not a dashboard. */
+
+:root {
+  --ink-0: #12100c;
+  --ink-1: #1b1712;
+  --ink-2: #241d15;
+  --card: #221b13;
+  --card-2: #2b231a;
+  --hair: #3a2f22;
+  --brass: #d8a441;
+  --brass-soft: #e9c778;
+  --ivory: #f2e9d5;
+  --jet: #23262d;
+  --legal: #57c08a;
+  --suggest: #f0c04a;
+  --remove: #e06a63;
+  --selected: #6fb4ff;
+  --text: #ece2cd;
+  --muted: #9c8f78;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 50% -12%, #2a2115 0%, transparent 60%),
+    radial-gradient(900px 900px at 88% 108%, #1e2a26 0%, transparent 55%),
+    linear-gradient(180deg, var(--ink-1), var(--ink-0));
+}
+
+.frame {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 2.4rem) 1.1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+header { text-align: center; margin-bottom: 1.6rem; }
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass);
+  opacity: 0.85;
+  margin-bottom: 0.55rem;
+}
+header h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.02;
+  margin: 0;
+  color: var(--ivory);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+}
+header .sub {
+  margin: 0.7rem auto 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+header .sub em { color: var(--brass-soft); font-style: normal; font-weight: 600; }
+
+/* ── Layout ─────────────────────────────────────────── */
+main {
+  flex: 1;
+  display: flex;
+  gap: 1.8rem;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.board-col { flex: 0 0 auto; width: min(94vw, 480px); }
+
+/* ── Player cards ───────────────────────────────────── */
+.players {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.pcard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 0.7rem 0.85rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.pcard.active {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px var(--brass), 0 10px 26px -12px rgba(216,164,65,0.55);
+  transform: translateY(-1px);
+}
+.pcard.active#card-white { border-color: var(--legal); box-shadow: 0 0 0 1px var(--legal), 0 10px 26px -12px rgba(87,192,138,0.5); }
+.vs {
+  align-self: center;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.dot { width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto; box-shadow: inset 0 -2px 4px rgba(0,0,0,0.4); }
+.dot.white { background: radial-gradient(circle at 35% 28%, #fff, #d8c9a2); border: 1px solid #b6a578; }
+.dot.black { background: radial-gradient(circle at 35% 28%, #565b66, #101218); border: 1px solid #05060a; }
+.pname { font-weight: 700; font-size: 0.9rem; }
+.pname span { color: var(--muted); font-weight: 500; }
+.pstat { font-size: 0.74rem; color: var(--muted); margin-top: 0.12rem; }
+
+/* ── Board ──────────────────────────────────────────── */
+.board-wrap {
+  position: relative;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 9px),
+    radial-gradient(130% 130% at 28% 18%, #e8c184 0%, #cd9a4f 42%, #9f6f31 100%);
+  border: 1px solid #6a4a24;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow:
+    0 30px 60px -22px rgba(0,0,0,0.7),
+    inset 0 2px 0 rgba(255,255,255,0.28),
+    inset 0 0 0 6px rgba(94,63,29,0.55);
+}
+#board { width: 100%; height: auto; display: block; touch-action: manipulation; }
+
+.line { stroke: #6a481f; stroke-width: 1.1; stroke-linecap: round; opacity: 0.9; }
+.point { transition: r 0.12s ease, opacity 0.12s ease; }
+.point.empty { fill: #8a6229; opacity: 0.5; }
+.node-hit { cursor: pointer; }
+
+.halo { fill: none; stroke-width: 1.6; pointer-events: none; }
+.halo.legal { stroke: var(--legal); }
+.halo.selected { stroke: var(--selected); stroke-width: 2; }
+.halo.suggest { stroke: var(--suggest); stroke-width: 2.2; }
+.halo.remove { stroke: var(--remove); stroke-width: 2.2; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ── Status ─────────────────────────────────────────── */
+.status {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--brass);
+  min-height: 1.2rem;
+}
+.status.win { border-left-color: var(--legal); background: linear-gradient(180deg,#183324,#12251a); }
+.status.lose { border-left-color: var(--remove); background: linear-gradient(180deg,#331819,#241213); }
+.status.busy { border-left-color: var(--suggest); }
+
+/* ── Legend ─────────────────────────────────────────── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.lg { width: 12px; height: 12px; border-radius: 50%; border: 2px solid; display: inline-block; }
+.lg.legal { border-color: var(--legal); }
+.lg.selected { border-color: var(--selected); }
+.lg.suggest { border-color: var(--suggest); }
+.lg.remove { border-color: var(--remove); }
+
+/* ── Side panel ─────────────────────────────────────── */
+.panel { width: min(94vw, 330px); display: flex; flex-direction: column; gap: 1.2rem; }
+.controls { display: flex; flex-direction: column; gap: 0.6rem; }
+.btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.78rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 650;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: transform 0.06s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(180deg, var(--brass-soft), var(--brass));
+  color: #2a1c07;
+  box-shadow: 0 10px 22px -12px rgba(216,164,65,0.8);
+}
+.btn.accent {
+  background: linear-gradient(180deg, #6fd6a0, #3fb87c);
+  color: #062416;
+  box-shadow: 0 10px 22px -12px rgba(63,184,124,0.8);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--hair);
+}
+.btn:not(:disabled):hover { filter: brightness(1.06); }
+.btn.ghost:not(:disabled):hover { background: var(--card); }
+
+/* ── Move ledger ────────────────────────────────────── */
+.ledger {
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 0.9rem 1rem 1rem;
+}
+h3 {
+  font-family: var(--serif);
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+h3::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.log { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; font-size: 0.85rem; }
+.log:empty::after {
+  content: "No moves yet — place a piece to begin.";
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+.log li {
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+  border-left: 3px solid transparent;
+}
+.log li.w { background: rgba(87,192,138,0.08); border-left-color: rgba(87,192,138,0.55); }
+.log li.b { background: rgba(224,106,99,0.07); border-left-color: rgba(224,106,99,0.5); }
+.log li .who { font-weight: 700; }
+.log li .reason { color: var(--muted); font-style: italic; display: block; margin-top: 0.18rem; }
+.log li .src { font-size: 0.7rem; color: var(--brass); text-transform: lowercase; }
+
+/* ── Footer ─────────────────────────────────────────── */
+footer {
+  margin-top: 1.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.74rem;
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+footer .sep { color: var(--hair); }
+
+@media (max-width: 780px) {
+  main { gap: 1.2rem; }
+  .panel { width: min(94vw, 480px); }
+}

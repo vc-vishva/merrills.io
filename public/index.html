@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nine Men's Morris</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header>
+        <div class="kicker">A game of mills · you vs. the machine</div>
+        <h1>Nine&nbsp;Men's&nbsp;Morris</h1>
+        <p class="sub">You play <em>ivory</em>. A Groq-driven opponent plays <em>jet</em>. Ask the helper if you get stuck.</p>
+      </header>
+
+      <main>
+        <section class="board-col">
+          <div class="players">
+            <div class="pcard" id="card-white">
+              <span class="dot white"></span>
+              <div class="pmeta">
+                <div class="pname">You <span>· Ivory</span></div>
+                <div class="pstat" id="stat-white">—</div>
+              </div>
+            </div>
+            <div class="vs">vs</div>
+            <div class="pcard" id="card-black">
+              <span class="dot black"></span>
+              <div class="pmeta">
+                <div class="pname">Opponent <span>· Jet</span></div>
+                <div class="pstat" id="stat-black">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <svg id="board" viewBox="0 0 100 100" aria-label="game board"></svg>
+          </div>
+
+          <div class="status" id="status">Loading…</div>
+
+          <div class="legend">
+            <span><i class="lg legal"></i> playable</span>
+            <span><i class="lg selected"></i> selected</span>
+            <span><i class="lg suggest"></i> helper's pick</span>
+            <span><i class="lg remove"></i> capture</span>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="controls">
+            <button id="btn-helper" class="btn primary">Ask the helper</button>
+            <button id="btn-play-helper" class="btn accent" disabled>Play helper's move</button>
+            <button id="btn-new" class="btn ghost">New game</button>
+          </div>
+
+          <div class="ledger">
+            <h3>Move ledger</h3>
+            <ul id="log" class="log"></ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <span>Helper · local minimax</span>
+        <span class="sep">·</span>
+        <span>Opponent · Groq LLM via Mastra</span>
+        <span class="sep">·</span>
+        <span>rules enforced locally</span>
+      </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
